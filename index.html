@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Euromóviles - Reparación de Móviles en Zaragoza</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-5px);
+            transition: all 0.3s ease;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .active-modal {
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Navegación -->
+    <nav class="sticky top-0 bg-white shadow-md z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="bg-blue-600 p-2 rounded-lg text-white">
+                    <i class="fas fa-mobile-alt text-2xl"></i>
+                </div>
+                <span class="text-2xl font-bold tracking-tight text-blue-900">Euromóviles</span>
+            </div>
+            <div class="hidden md:flex space-x-8 font-medium">
+                <a href="#inicio" class="hover:text-blue-600 transition">Inicio</a>
+                <a href="#servicios" class="hover:text-blue-600 transition">Servicios</a>
+                <a href="#donde-estamos" class="hover:text-blue-600 transition">Ubicación</a>
+                <a href="#contacto" class="bg-blue-600 text-white px-5 py-2 rounded-full hover:bg-blue-700 transition">Presupuesto</a>
+            </div>
+            <button class="md:hidden text-2xl" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t px-4 py-4 space-y-4">
+            <a href="#inicio" class="block py-2" onclick="toggleMenu()">Inicio</a>
+            <a href="#servicios" class="block py-2" onclick="toggleMenu()">Servicios</a>
+            <a href="#donde-estamos" class="block py-2" onclick="toggleMenu()">Ubicación</a>
+            <a href="tel:640772899" class="block py-2 text-blue-600 font-bold">Llamar Ahora</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero-gradient text-white py-20 px-4">
+        <div class="container mx-auto flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 space-y-6">
+                <div class="inline-flex items-center bg-blue-500/30 px-3 py-1 rounded-full text-sm font-semibold border border-blue-400">
+                    <i class="fas fa-star text-yellow-300 mr-2"></i> 4.6/5 en Google Maps (111 Reseñas)
+                </div>
+                <h1 class="text-4xl md:text-6xl font-bold leading-tight">Reparamos tu móvil en tiempo récord.</h1>
+                <p class="text-lg text-blue-100">Especialistas en soporte informático y servicios tecnológicos en el corazón de Zaragoza. Calidad, rapidez y confianza garantizada.</p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="https://wa.me/34640772899" target="_blank" class="bg-green-500 hover:bg-green-600 text-white px-8 py-4 rounded-xl font-bold text-lg flex items-center transition">
+                        <i class="fab fa-whatsapp mr-2 text-2xl"></i> WhatsApp Directo
+                    </a>
+                    <a href="#servicios" class="bg-white text-blue-900 hover:bg-gray-100 px-8 py-4 rounded-xl font-bold text-lg transition">
+                        Ver Servicios
+                    </a>
+                </div>
+            </div>
+            <div class="md:w-1/2 mt-12 md:mt-0 flex justify-center">
+                <div class="relative">
+                    <div class="absolute -top-4 -left-4 w-64 h-64 bg-blue-400 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse"></div>
+                    <div class="absolute -bottom-4 -right-4 w-64 h-64 bg-indigo-400 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse delay-700"></div>
+                    <img src="https://images.unsplash.com/photo-1512428559087-560fa5ceab42?auto=format&fit=crop&q=80&w=800" alt="Reparación de móviles" class="relative rounded-2xl shadow-2xl border-4 border-white/10 w-full max-w-md">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Info Rápida -->
+    <div class="bg-white border-b">
+        <div class="container mx-auto px-4 py-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="flex items-center space-x-4 border-r-0 md:border-r border-gray-100 last:border-0">
+                <div class="text-blue-600 text-3xl"><i class="fas fa-clock"></i></div>
+                <div>
+                    <h3 class="font-bold">Horario de Hoy</h3>
+                    <p class="text-sm text-gray-500">Cierra pronto: 13:30 · Abre: 17:00</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-4 border-r-0 md:border-r border-gray-100 last:border-0">
+                <div class="text-blue-600 text-3xl"><i class="fas fa-map-marker-alt"></i></div>
+                <div>
+                    <h3 class="font-bold">C. de Mariano Barbasán, 2</h3>
+                    <p class="text-sm text-gray-500">50006 Zaragoza, España</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-4">
+                <div class="text-blue-600 text-3xl"><i class="fas fa-phone-alt"></i></div>
+                <div>
+                    <h3 class="font-bold">640 77 28 99</h3>
+                    <p class="text-sm text-gray-500">Atención telefónica inmediata</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Servicios -->
+    <section id="servicios" class="py-20 px-4">
+        <div class="container mx-auto text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Nuestros Servicios Profesionales</h2>
+            <div class="w-24 h-1 bg-blue-600 mx-auto rounded-full"></div>
+            <p class="mt-6 text-gray-600 max-w-2xl mx-auto">Ofrecemos soluciones integrales para tus dispositivos con repuestos de alta calidad y técnicos experimentados.</p>
+        </div>
+
+        <div class="container mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Servicio 1 -->
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 card-hover">
+                <div class="w-14 h-14 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-2xl mb-6">
+                    <i class="fas fa-mobile"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-4">Pantallas y Baterías</h3>
+                <p class="text-gray-600 mb-6">Cambiamos la pantalla o batería de tu iPhone, Samsung, Xiaomi o cualquier marca en tiempo récord.</p>
+                <ul class="text-sm space-y-2 text-gray-500">
+                    <li><i class="fas fa-check text-green-500 mr-2"></i> Repuestos originales/compatibles</li>
+                    <li><i class="fas fa-check text-green-500 mr-2"></i> Garantía de reparación</li>
+                </ul>
+            </div>
+
+            <!-- Servicio 2 -->
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 card-hover">
+                <div class="w-14 h-14 bg-indigo-100 text-indigo-600 rounded-xl flex items-center justify-center text-2xl mb-6">
+                    <i class="fas fa-laptop"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-4">Soporte Informático</h3>
+                <p class="text-gray-600 mb-6">Mantenimiento y reparación de ordenadores, portátiles y redes. Limpieza de virus y optimización de sistema.</p>
+                <ul class="text-sm space-y-2 text-gray-500">
+                    <li><i class="fas fa-check text-green-500 mr-2"></i> Recuperación de datos</li>
+                    <li><i class="fas fa-check text-green-500 mr-2"></i> Instalación de software</li>
+                </ul>
+            </div>
+
+            <!-- Servicio 3 -->
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 card-hover">
+                <div class="w-14 h-14 bg-purple-100 text-purple-600 rounded-xl flex items-center justify-center text-2xl mb-6">
+                    <i class="fas fa-microchip"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-4">Reparación de Placas</h3>
+                <p class="text-gray-600 mb-6">Especialistas en micro-soldadura y reparaciones de placa base para móviles dañados por agua o cortocircuitos.</p>
+                <ul class="text-sm space-y-2 text-gray-500">
+                    <li><i class="fas fa-check text-green-500 mr-2"></i> Diagnóstico avanzado</li>
+                    <li><i class="fas fa-check text-green-500 mr-2"></i> Equipamiento profesional</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ubicación -->
+    <section id="donde-estamos" class="py-20 bg-gray-100 px-4">
+        <div class="container mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div>
+                <h2 class="text-3xl font-bold mb-6">Visítanos en Zaragoza</h2>
+                <p class="text-gray-600 mb-8">Estamos situados en una zona céntrica, cerca de Fernando el Católico. Ven a vernos y te daremos un presupuesto sin compromiso.</p>
+                
+                <div class="space-y-4">
+                    <div class="flex items-start space-x-4">
+                        <i class="fas fa-map-marker-alt text-blue-600 mt-1"></i>
+                        <div>
+                            <p class="font-bold">Dirección</p>
+                            <p class="text-gray-600">Calle de Mariano Barbasán, 2, 50006 Zaragoza</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4">
+                        <i class="fas fa-clock text-blue-600 mt-1"></i>
+                        <div>
+                            <p class="font-bold">Horario de Apertura</p>
+                            <p class="text-gray-600">Lunes a Viernes: 10:00 – 13:30, 17:00 – 20:30<br>Sábados: 10:00 – 13:30<br>Domingos: Cerrado</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="h-96 bg-gray-300 rounded-2xl overflow-hidden shadow-lg border-4 border-white">
+                <!-- Mapa de Google Maps -->
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2981.657833446077!2d-0.8951013!3d41.6413204!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd5914e616254719%3A0x6b801a6157f1f94a!2sC.%20de%20Mariano%20Barbas%C3%A1n%2C%202%2C%2050006%20Zaragoza!5e0!3m2!1ses!2ses!4v1700000000000!5m2!1ses!2ses" 
+                    width="100%" 
+                    height="100%" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reseñas -->
+    <section class="py-20 px-4 bg-white">
+        <div class="container mx-auto text-center mb-12">
+            <h2 class="text-3xl font-bold mb-4">Lo que dicen nuestros clientes</h2>
+            <div class="flex justify-center text-yellow-400 mb-2">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+            </div>
+            <p class="text-gray-500 font-medium">4.6 de puntuación basado en más de 111 reseñas reales</p>
+        </div>
+        <div class="container mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="p-6 bg-gray-50 rounded-xl border border-gray-100 italic text-gray-600">
+                "Excelente trato y rapidez. Me cambiaron la pantalla del móvil en menos de una hora y quedó como nuevo. Muy recomendables en Zaragoza."
+                <p class="mt-4 font-bold not-italic text-blue-900">— Cliente Verificado</p>
+            </div>
+            <div class="p-6 bg-gray-50 rounded-xl border border-gray-100 italic text-gray-600">
+                "Grandes profesionales del soporte informático. Me solucionaron un problema con el ordenador que en otros sitios daban por perdido."
+                <p class="mt-4 font-bold not-italic text-blue-900">— Cliente Verificado</p>
+            </div>
+            <div class="p-6 bg-gray-50 rounded-xl border border-gray-100 italic text-gray-600">
+                "El mejor sitio de reparación de móviles de la zona. Precios justos y te explican todo muy bien. 100% confianza."
+                <p class="mt-4 font-bold not-italic text-blue-900">— Cliente Verificado</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-gray-400 py-12 px-4">
+        <div class="container mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center space-x-2 text-white mb-6">
+                        <i class="fas fa-mobile-alt text-2xl"></i>
+                        <span class="text-2xl font-bold">Euromóviles</span>
+                    </div>
+                    <p class="mb-6 max-w-sm">Tu centro tecnológico de confianza en Zaragoza. Reparaciones, accesorios y soporte informático integral para particulares y empresas.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="hover:text-white text-xl transition"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="hover:text-white text-xl transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="hover:text-white text-xl transition"><i class="fab fa-google"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-6 uppercase text-sm tracking-widest">Secciones</h4>
+                    <ul class="space-y-4">
+                        <li><a href="#inicio" class="hover:text-white transition">Inicio</a></li>
+                        <li><a href="#servicios" class="hover:text-white transition">Servicios</a></li>
+                        <li><a href="#donde-estamos" class="hover:text-white transition">Dónde Estamos</a></li>
+                        <li><a href="tel:640772899" class="hover:text-white transition">Contacto</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-6 uppercase text-sm tracking-widest">Legales</h4>
+                    <ul class="space-y-4">
+                        <li><button onclick="showModal('aviso-legal')" class="hover:text-white transition text-left">Aviso Legal</button></li>
+                        <li><button onclick="showModal('politica-privacidad')" class="hover:text-white transition text-left">Política de Privacidad</button></li>
+                        <li><button onclick="showModal('politica-cookies')" class="hover:text-white transition text-left">Política de Cookies</button></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:row justify-between items-center text-sm">
+                <p>&copy; 2024 Euromóviles Zaragoza. Todos los derechos reservados.</p>
+                <p class="mt-2 md:mt-0">Desarrollado para Euromóviles</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BOTÓN FLOTANTE WHATSAPP -->
+    <a href="https://wa.me/34640772899" class="fixed bottom-6 right-6 bg-green-500 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-2xl hover:bg-green-600 transition z-50 animate-bounce">
+        <i class="fab fa-whatsapp text-3xl"></i>
+    </a>
+
+    <!-- MODALES LEGALES -->
+    
+    <!-- Aviso Legal -->
+    <div id="aviso-legal" class="modal">
+        <div class="bg-white max-w-4xl mx-auto rounded-2xl p-8 shadow-2xl relative">
+            <button onclick="closeModals()" class="absolute top-6 right-6 text-gray-400 hover:text-black text-2xl"><i class="fas fa-times"></i></button>
+            <h2 class="text-3xl font-bold mb-6">Aviso Legal</h2>
+            <div class="prose prose-blue text-gray-600 space-y-4">
+                <p><strong>1. Identificación del Titular</strong></p>
+                <p>En cumplimiento con el artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y Comercio Electrónico (LSSICE), se informan los datos identificativos de la empresa:</p>
+                <ul>
+                    <li>Nombre Comercial: Euromóviles</li>
+                    <li>Domicilio: C. de Mariano Barbasán, 2, 50006 Zaragoza</li>
+                    <li>Teléfono: 640 77 28 99</li>
+                    <li>Email de contacto: info@euromovileszaragoza.com (ejemplo)</li>
+                </ul>
+                <p><strong>2. Propiedad Intelectual</strong></p>
+                <p>El código fuente, los diseños gráficos, las imágenes, las fotografías, los sonidos, las animaciones, el software, los textos, así como la información y los contenidos que se recogen en el presente sitio web están protegidos por la legislación española sobre los derechos de propiedad intelectual e industrial a favor de Euromóviles.</p>
+                <p><strong>3. Condiciones de Uso</strong></p>
+                <p>El acceso a este sitio web implica la aceptación de estas condiciones. El usuario se compromete a utilizar el sitio web de conformidad con la ley, la moral y el orden público.</p>
+            </div>
+            <button onclick="closeModals()" class="mt-8 bg-blue-600 text-white px-6 py-2 rounded-lg">Cerrar</button>
+        </div>
+    </div>
+
+    <!-- Privacidad -->
+    <div id="politica-privacidad" class="modal">
+        <div class="bg-white max-w-4xl mx-auto rounded-2xl p-8 shadow-2xl relative">
+            <button onclick="closeModals()" class="absolute top-6 right-6 text-gray-400 hover:text-black text-2xl"><i class="fas fa-times"></i></button>
+            <h2 class="text-3xl font-bold mb-6">Política de Privacidad</h2>
+            <div class="prose prose-blue text-gray-600 space-y-4">
+                <p><strong>1. Protección de Datos</strong></p>
+                <p>Euromóviles garantiza la protección y confidencialidad de los datos personales que nos proporcionen de acuerdo con lo dispuesto en el Reglamento General de Protección de Datos (RGPD) 2016/679.</p>
+                <p><strong>2. Finalidad del Tratamiento</strong></p>
+                <p>Los datos que el usuario proporcione mediante los formularios de contacto o WhatsApp serán utilizados exclusivamente para gestionar la solicitud de presupuesto, cita previa o consulta realizada.</p>
+                <p><strong>3. Derechos del Usuario</strong></p>
+                <p>Cualquier interesado tiene derecho a solicitar el acceso, rectificación, supresión, limitación del tratamiento, oposición o portabilidad de sus datos personales, enviando un escrito a nuestra dirección física o correo electrónico.</p>
+                <p>No cedemos datos a terceros salvo obligación legal.</p>
+            </div>
+            <button onclick="closeModals()" class="mt-8 bg-blue-600 text-white px-6 py-2 rounded-lg">Cerrar</button>
+        </div>
+    </div>
+
+    <!-- Cookies -->
+    <div id="politica-cookies" class="modal">
+        <div class="bg-white max-w-4xl mx-auto rounded-2xl p-8 shadow-2xl relative">
+            <button onclick="closeModals()" class="absolute top-6 right-6 text-gray-400 hover:text-black text-2xl"><i class="fas fa-times"></i></button>
+            <h2 class="text-3xl font-bold mb-6">Política de Cookies</h2>
+            <div class="prose prose-blue text-gray-600 space-y-4">
+                <p>Este sitio web utiliza cookies propias y de terceros para mejorar la experiencia de navegación y obtener estadísticas de uso.</p>
+                <p><strong>¿Qué son las cookies?</strong></p>
+                <p>Las cookies son pequeños archivos de texto que se almacenan en su navegador cuando visita cualquier página web. Su utilidad es que la web sea capaz de recordar su visita cuando vuelva a navegar por esa página.</p>
+                <p><strong>Cookies utilizadas en esta web:</strong></p>
+                <ul>
+                    <li>Cookies técnicas: Necesarias para el funcionamiento básico del sitio.</li>
+                    <li>Cookies analíticas: Como las de Google Maps para mostrar la ubicación.</li>
+                </ul>
+                <p>Usted puede desactivar las cookies en la configuración de su navegador.</p>
+            </div>
+            <button onclick="closeModals()" class="mt-8 bg-blue-600 text-white px-6 py-2 rounded-lg">Cerrar</button>
+        </div>
+    </div>
+
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        function showModal(id) {
+            document.getElementById(id).classList.add('active-modal');
+            document.body.style.overflow = 'hidden'; // Prevenir scroll
+        }
+
+        function closeModals() {
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(modal => modal.classList.remove('active-modal'));
+            document.body.style.overflow = 'auto'; // Restaurar scroll
+        }
+
+        // Cerrar modal al hacer click fuera del contenido
+        window.onclick = function(event) {
+            if (event.target.className === 'modal active-modal') {
+                closeModals();
+            }
+        }
+    </script>
+</body>
+</html>
